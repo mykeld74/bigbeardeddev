@@ -47,8 +47,20 @@
 			<p>
 				What that adds up to in practice: I build things from scratch rather than reaching for a
 				page builder, and I care about the parts people don't see — how fast it loads, whether a
-				screen reader can make sense of it, whether it still works in three years. Several of the
-				sites on my work page I've maintained and rebuilt over the better part of a decade.
+				screen reader can make sense of it, whether it still works in three years.
+			</p>
+			<p>
+				Westwoods Community Church is where that gets tested. I've been their only developer for
+				over a decade, and it's the largest site I run: content in a Sanity studio so the staff can
+				make changes without me, a database behind the custom features, and error monitoring that
+				surfaces a problem before anyone has to report it. I've rebuilt it from scratch more than
+				once as the web moved on under it, and their two big annual campaigns — Lakewood Christmas
+				and Easter In Lakewood — get their own sites, rebuilt every year.
+			</p>
+			<p>
+				Ten years with one client is a different sort of credential than a portfolio. Anyone can
+				hand over a site that looks good the week it launches; being the person they still call a
+				decade later is the harder part, and it's the part I'd want to know about.
 			</p>
 
 			<h2>The company</h2>
