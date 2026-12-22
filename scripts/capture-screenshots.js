@@ -78,9 +78,14 @@ for (const project of targets) {
 		}
 	}
 
+	// A login screen centred in a 1920px viewport shrinks to a stamp once the
+	// shot is scaled down. `shotWidth` frames it tighter; the scale factor keeps
+	// the raw capture at least as wide as the output so nothing is upscaled.
+	const shotWidth = project.shotWidth ?? VIEWPORT.width;
+	const shotHeight = Math.round(shotWidth * (VIEWPORT.height / VIEWPORT.width));
 	const context = await browser.newContext({
-		viewport: VIEWPORT,
-		deviceScaleFactor: 1,
+		viewport: { width: shotWidth, height: shotHeight },
+		deviceScaleFactor: Math.max(1, Math.ceil(OUTPUT.width / shotWidth)),
 		storageState
 	});
 	const page = await context.newPage();
@@ -95,6 +100,25 @@ for (const project of targets) {
 
 		// Let intro animations, carousels and lazy images finish.
 		await page.waitForTimeout(SETTLE_MS);
+
+		// Swap out names before the shutter. Done in the page rather than the
+		// account, so nothing is changed on the live site.
+		if (project.shotRedact) {
+			await page.evaluate((pairs) => {
+				const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+				const nodes = [];
+				while (walker.nextNode()) nodes.push(walker.currentNode);
+				// Longest first, so "Mike Daugherty" is not half-replaced by "Mike".
+				const ordered = Object.entries(pairs).sort((a, b) => b[0].length - a[0].length);
+				for (const node of nodes) {
+					const before = node.nodeValue;
+					if (!before) continue;
+					let after = before;
+					for (const [from, to] of ordered) after = after.split(from).join(to);
+					if (after !== before) node.nodeValue = after;
+				}
+			}, project.shotRedact);
+		}
 
 		const png = await page.screenshot({ fullPage: false });
 

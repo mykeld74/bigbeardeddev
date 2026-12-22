@@ -2,34 +2,69 @@
 	import { resolve } from '$app/paths';
 	import Seo from '#lib/components/Seo.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
-	import { projects } from '#lib/data/projects';
+	import { apps, sites } from '#lib/data/projects';
 	import { site } from '#lib/data/site';
 </script>
 
 <Seo
 	title="Work"
-	description="Live client websites built by Mike Daugherty — small businesses, churches, nonprofits and events, built in SvelteKit, Sanity and Stripe."
+	description="The apps Big Bearded Dev, LLC builds and runs, plus a decade of client sites now carried by MSD Web Pros."
 />
 
 <section class="section pageHead">
 	<div class="wrap">
-		<p class="eyebrow">Selected work</p>
-		<h1>Twelve of them, all live</h1>
+		<p class="eyebrow">The apps</p>
+		<h1>Built, and running</h1>
 		<p class="lead prose">
-			A sample of what I have running right now — not concepts, not redesign exercises. Every one is
-			live and in use, and most of them I still look after. Click through and look around; that's
-			the best way to judge the work.
+			Built here, live, and in daily use — and the starting point for what goes to the App Store and
+			Google Play. Click through and actually use them. A working app tells you more about me than a
+			case study ever could.
 		</p>
 	</div>
 </section>
 
 <section class="section workSection">
 	<div class="wrap">
-		<ul class="workGrid revealRow revealRow3 revealFirstRowStatic" role="list">
-			{#each projects as project, i (project.slug)}
-				<li class="reveal"><ProjectCard {project} priority={i < 2} /></li>
+		<!-- No scroll reveal here: three cards land in one row on a desktop, so
+		     there is nothing to stagger and they are on screen at load. Add
+		     `revealRow revealRow3` back, and `reveal` to the item, if the list
+		     grows past a single row. -->
+		<ul class="workGrid" role="list">
+			{#each apps as project (project.slug)}
+				<li><ProjectCard {project} priority /></li>
 			{/each}
 		</ul>
+	</div>
+</section>
+
+<section class="section altSection">
+	<div class="wrap">
+		<header class="sectionHead reveal">
+			<p class="eyebrow">Before the apps</p>
+			<h2>{sites.length} client sites, still live</h2>
+			<p class="lead prose">
+				A decade of website work for small businesses, churches and nonprofits — most of it still
+				maintained. That side of the company now trades as {site.dba.name}, where each of these gets
+				the write-up it deserves.
+			</p>
+		</header>
+
+		<ul class="siteList reveal" role="list">
+			{#each sites as project (project.slug)}
+				<li>
+					<a href={project.url} rel="external noreferrer" target="_blank">
+						<span class="siteName">{project.name}</span>
+						<span class="siteSector">{project.sector}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+
+		<p class="sectionFoot">
+			<a class="btn btnGhost" href={site.dba.url} rel="external noreferrer" target="_blank">
+				See them at {site.dba.name}
+			</a>
+		</p>
 	</div>
 </section>
 
@@ -37,10 +72,11 @@
 	<div class="wrap">
 		<div class="card ctaCard reveal">
 			<div>
-				<h2>Want yours on this page?</h2>
+				<h2>Want something like this built?</h2>
 				<p class="lead">
-					Tell me what your business does and what the site needs to accomplish. I'll tell you
-					honestly whether I'm the right fit.
+					Tell me what you're building and what it has to do. You'll get a straight answer on
+					whether I'm the right person for it — and if what you really need is a website, I'll walk
+					you next door to {site.dba.name}.
 				</p>
 			</div>
 			<div class="ctaActions">
@@ -52,6 +88,62 @@
 </section>
 
 <style>
+	.altSection {
+		position: relative;
+		background: color-mix(in oklab, var(--base800) 55%, transparent);
+		border-block: 1px solid var(--border);
+	}
+
+	.sectionHead {
+		margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+	}
+
+	.sectionHead .lead {
+		margin-top: 1rem;
+	}
+
+	.sectionFoot {
+		margin-top: clamp(2rem, 1rem + 2vw, 3rem);
+	}
+
+	/* Client sites are listed rather than shown: the full write-ups live on the
+	   MSD Web Pros site, and running the same cards on both domains would put
+	   the same text at two addresses. */
+	.siteList {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.25rem 1.5rem;
+		margin: 0;
+		padding: 0;
+	}
+
+	.siteList a {
+		/* Column, not a wrapping row: side by side, the sector sits beside short
+		   names and under long ones, which reads as a mistake down a list. */
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--border);
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.siteList a:hover .siteName,
+	.siteList a:focus-visible .siteName {
+		color: var(--blue300);
+	}
+
+	.siteName {
+		font-weight: 600;
+		transition: color 0.2s ease;
+	}
+
+	.siteSector {
+		font-size: var(--stepSm);
+		color: var(--textMuted);
+	}
+
 	.pageHead {
 		padding-block: clamp(3rem, 1.5rem + 5vw, 5.5rem) 0;
 	}
@@ -67,8 +159,6 @@
 
 	.workGrid {
 		display: grid;
-		/* Longer reveal travel than the rest of the site. */
-		--revealShift: 250px;
 		grid-template-columns: 1fr;
 		gap: clamp(1.25rem, 0.5rem + 2vw, 2rem);
 		margin: 0;
@@ -85,7 +175,8 @@
 		}
 	}
 
-	@media (min-width: 68rem) {
+	/* Matches the home page, so the apps row breaks at the same width. */
+	@media (min-width: 60rem) {
 		.workGrid {
 			grid-template-columns: repeat(3, 1fr);
 		}

@@ -10,29 +10,43 @@
 
 	let { children }: LayoutProps = $props();
 
-	const personSchema = {
+	// The entity, not the person: this site speaks for the LLC, with the
+	// website arm listed as the other name it trades under.
+	const orgSchema = {
 		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: site.owner,
-		alternateName: site.name,
-		jobTitle: site.role,
-		email: `mailto:${site.email}`,
+		'@type': 'Organization',
+		name: site.name,
+		alternateName: [site.shortName, site.dba.name],
 		url: site.url,
-		sameAs: [site.links.github, site.links.agency],
-		address: { '@type': 'PostalAddress', addressLocality: 'Lakewood', addressRegion: 'CO' },
-		knowsAbout: ['Svelte', 'SvelteKit', 'JavaScript', 'TypeScript', 'Web accessibility', 'Sanity']
+		email: `mailto:${site.email}`,
+		founder: {
+			'@type': 'Person',
+			name: site.owner,
+			jobTitle: site.role
+		},
+		sameAs: [site.links.github, site.dba.url],
+		address: { '@type': 'PostalAddress', addressLocality: 'Denver', addressRegion: 'CO' },
+		knowsAbout: [
+			'Svelte',
+			'SvelteKit',
+			'JavaScript',
+			'TypeScript',
+			'Web application development',
+			'Mobile app development',
+			'Web accessibility'
+		]
 	};
 
 	// Split so the literal closing tag never appears in this file, which would
 	// otherwise terminate the script block early.
-	const personSchemaTag =
-		'<script type="application/ld+json">' + JSON.stringify(personSchema) + '</' + 'script>';
+	const orgSchemaTag =
+		'<script type="application/ld+json">' + JSON.stringify(orgSchema) + '</' + 'script>';
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html personSchemaTag}
+	{@html orgSchemaTag}
 </svelte:head>
 
 <a class="skipLink" href="#main">Skip to content</a>

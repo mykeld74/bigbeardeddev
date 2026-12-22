@@ -7,7 +7,7 @@
 
 <Seo
 	title="Services"
-	description="Custom websites, editable content, rebuilds and rescues, forms and checkout — what Mike Daugherty does and how he works."
+	description="Web applications, phone apps built from the same codebase, and websites under MSD Web Pros — what Big Bearded Dev, LLC builds and how the work runs."
 />
 
 <section class="section pageHead">
@@ -15,9 +15,9 @@
 		<p class="eyebrow">Services</p>
 		<h1>What I do, and how I work</h1>
 		<p class="lead prose">
-			I'm one developer, not an agency, which means you talk to the person doing the work. No
-			account manager relaying messages, no junior dev you never meet. That keeps things fast and
-			honest, and it means I take on work I can actually do well.
+			{site.name} is one developer and one substantial beard. That's the entire org chart. You talk to
+			the person writing the code, every time — nobody relaying messages, nobody you never meet — which
+			keeps things quick, keeps them honest, and keeps me to work I can do properly.
 		</p>
 	</div>
 </section>
@@ -32,8 +32,15 @@
 						<h2>{service.title}</h2>
 						<p class="rowSummary">{service.summary}</p>
 						<ul class="ticks" role="list">
-							{#each service.points as point (point)}
-								<li>{point}</li>
+							{#each service.points as point, i (i)}
+								<li>
+									{#if typeof point === 'string'}
+										{point}
+									{:else}
+										{point.text}
+										<a href={point.href} rel="external noreferrer" target="_blank">{point.link}</a>
+									{/if}
+								</li>
 							{/each}
 						</ul>
 					</div>
@@ -49,8 +56,8 @@
 			<p class="eyebrow">The process</p>
 			<h2>Four steps, no mystery</h2>
 			<p class="lead prose">
-				You'll know where the project stands at every point, and you'll see it working long before
-				it goes live.
+				You'll always know where things stand, and you'll be clicking around in the real thing long
+				before it goes live.
 			</p>
 		</header>
 
@@ -74,22 +81,41 @@
 		</div>
 		<div class="faq">
 			<details>
-				<summary>What does a site cost?</summary>
+				<summary>What does it cost?</summary>
 				<p>
-					It depends on how many pages there are, whether you need to edit content yourself, and
-					whether anything has to connect to payments or bookings. Tell me what you're after and
-					I'll give you a real number rather than a range designed to get a meeting.
+					It depends on how much the thing actually has to do — how many screens, whether people
+					sign in, whether it has to reach a phone or take a payment. Tell me what you're after and
+					I'll give you a real number rather than a range engineered to get you onto a call.
 				</p>
 			</details>
 			<details>
 				<summary>How long does it take?</summary>
 				<p>
-					A straightforward business site is usually a few weeks. The part that sets the pace is
-					almost always content — photos and copy. If you have those ready, it moves quickly.
+					A straightforward site is usually a few weeks, and the pace is set by content — photos and
+					copy. An application is longer and harder to pin down honestly up front, so I'd rather
+					scope a first working version you can hold than quote a finished product I'm guessing at.
 				</p>
 			</details>
 			<details>
-				<summary>Can I update the site myself?</summary>
+				<summary>Are your apps in the App Store yet?</summary>
+				<p>
+					Not yet. The first ones are in development, and this company is the name they'll be
+					published under when they're ready. I'd rather say that plainly than put a “coming soon”
+					badge on a page and hope nobody checks.
+				</p>
+			</details>
+			<details>
+				<summary>Why two names?</summary>
+				<p>
+					{site.name} is the company. {site.dba.name} is the name the website side of it trades under,
+					and has its own site at
+					<a href={site.dba.url} rel="external noreferrer" target="_blank">msdweb.pro</a>. Same
+					person, same standard — separate front doors, because people looking for a website and
+					people looking for software aren't asking the same question.
+				</p>
+			</details>
+			<details>
+				<summary>Can I update the content myself?</summary>
 				<p>
 					Yes, if that's what you want. I wire the parts that change often into a content studio you
 					log into, and I'll sit down and show you how it works. If you'd rather just send me
@@ -97,7 +123,7 @@
 				</p>
 			</details>
 			<details>
-				<summary>Will you take over a site someone else built?</summary>
+				<summary>Will you take over something someone else built?</summary>
 				<p>
 					Often, yes. I've inherited plenty. I'll look at what's there and tell you honestly whether
 					it's worth fixing or whether a rebuild will cost you less in the long run.
@@ -107,14 +133,15 @@
 				<summary>What happens after launch?</summary>
 				<p>
 					I'm still here. Several sites on my work page I've maintained for years, rebuilding them
-					as the web has moved on. I don't disappear once the invoice clears.
+					as the web has moved on. Software needs that more than a site does, not less. Paying the
+					invoice doesn't make me harder to reach.
 				</p>
 			</details>
 			<details>
 				<summary>Do you do design, or just code?</summary>
 				<p>
-					Both. I design the site around your content and then build it. You won't need to hire a
-					separate designer, and you won't get a template with your logo dropped into it.
+					Both. I design it around your content and then build it. You won't need to hire a separate
+					designer, and you won't get a template with your logo dropped into it.
 				</p>
 			</details>
 		</div>
@@ -125,10 +152,10 @@
 	<div class="wrap">
 		<div class="card ctaCard">
 			<div>
-				<h2>Let's talk about your project</h2>
+				<h2>Let's talk about what you're building</h2>
 				<p class="lead">
-					A short description of your business and what you need is enough to start. No obligation,
-					no sales sequence.
+					A short description of the problem and who has it is enough to start. No obligation, no
+					sales sequence.
 				</p>
 			</div>
 			<div class="ctaActions">

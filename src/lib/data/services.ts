@@ -1,52 +1,61 @@
+/**
+ * A bullet under a service. A plain string is rendered as-is; the object form
+ * appends a link, so only the final words are clickable rather than the whole
+ * line.
+ */
+import { site } from './site';
+
+export type ServicePoint = string | { text: string; link: string; href: string };
+
 export type Service = {
 	title: string;
 	summary: string;
-	points: string[];
+	points: ServicePoint[];
 };
 
 export const services: Service[] = [
 	{
-		title: 'Websites built from scratch',
+		title: 'Web applications',
 		summary:
-			'A site designed and built around your business, not a theme with your logo dropped on it. Every page is there for a reason you can name.',
+			"The kind with real accounts, real permissions and a database designed for your job instead of borrowed from somebody else's. I spend a cheerful amount of time on the unglamorous parts, because those are the ones that decide whether people trust the thing.",
 		points: [
-			'Design and build, start to finish',
-			'Fast on a phone, on real-world connections',
-			'Accessible and readable by default',
-			'Search-ready markup and metadata'
+			'Sign-in, accounts and password recovery',
+			'A Postgres schema built for your data',
+			'Your users only ever see their own data',
+			'Monitored, backed up and kept current'
 		]
 	},
 	{
-		title: 'Content you can edit yourself',
+		title: 'The same app, on a phone',
 		summary:
-			'If your site changes week to week, you should not be emailing a developer about it. I wire your pages up to a content studio and show you how to use it.',
+			"Write it once, run it in a browser, then send the same thing to the App Store and Google Play — far nicer than paying to have one product built three times. I'm walking my own apps through that process right now, which means I'm learning the paperwork on my dime instead of yours.",
 		points: [
-			'Sanity-backed pages, posts and events',
-			'Edit text and images without touching code',
-			'Preview changes before they go live',
-			'Training session, and I stay reachable after'
+			'A native shell around a SvelteKit app',
+			'Offline-tolerant, built for a thumb',
+			'Store listings and review wrangled for you',
+			'The release paperwork is my problem, not yours'
 		]
 	},
 	{
-		title: 'Rebuilds and rescues',
+		title: 'Websites, under MSD Web Pros',
 		summary:
-			'Slow, broken, unmaintained, or built by someone who has moved on. I take over existing sites and bring them back up to standard.',
+			"Came here for a website? Same beard, same hands, different sign on the door. Website work trades as MSD Web Pros, so nobody has to guess which half of the business they're talking to.",
 		points: [
-			'Performance and Core Web Vitals work',
-			'Migration off abandoned platforms',
-			'Mobile and accessibility fixes',
-			'Kept current, year over year'
+			'Custom sites in Svelte and SvelteKit',
+			'Content you can edit yourself',
+			'Rebuilds, rescues and takeovers',
+			{ text: 'Check them out at', link: site.dba.name, href: site.dba.url }
 		]
 	},
 	{
-		title: 'Forms, checkout and the moving parts',
+		title: 'Keeping it alive',
 		summary:
-			'The things that have to work: inquiry forms that arrive, bookings that land in a calendar, payments that clear.',
+			"Software nobody maintains quietly stops being an asset and starts being a liability. A decade of client sites are still up because somebody kept showing up for them. I'm the somebody.",
 		points: [
-			'Booking and inquiry forms with real validation',
-			'Transactional email that reaches the inbox',
-			'Stripe checkout wired directly into the site',
-			'Error monitoring so failures surface early'
+			'Framework and dependency upgrades',
+			'Performance and accessibility work',
+			'Error monitoring that surfaces failures early',
+			'Still answering the phone next year'
 		]
 	}
 ];
@@ -61,22 +70,22 @@ export const processSteps: ProcessStep[] = [
 	{
 		n: '01',
 		title: 'We talk',
-		body: 'What the business does, who it serves, and what the site has to accomplish. No pitch deck. I ask a lot of questions and listen to the answers.'
+		body: "What it has to do, who it's for, and how you'll know it worked. No pitch deck, no discovery-phase invoice — just a lot of questions and me actually listening to the answers."
 	},
 	{
 		n: '02',
 		title: 'I design it',
-		body: 'You see layouts built around your content, not placeholder text. We settle the look and the structure before a line of production code gets written.'
+		body: 'You see screens built around your real content and your real data, not lorem ipsum and a stock photo of a handshake. We settle the shape of the thing before a line of production code exists.'
 	},
 	{
 		n: '03',
 		title: 'I build it',
-		body: 'Tested on real devices, checked for speed and accessibility as I go. You get a live preview link and can watch it take shape.'
+		body: "Tested on real devices, checked for speed and accessibility as I go. You get a preview link early, so you can watch it grow up and tell me when I've got something wrong."
 	},
 	{
 		n: '04',
 		title: 'You launch, I stay',
-		body: 'We go live, I walk you through editing your own content, and I am still here next year when something needs changing.'
+		body: "We go live, I show you how to run it, and then I don't vanish. I'm still here next year when you want to change something."
 	}
 ];
 
@@ -96,7 +105,7 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		label: 'Content & data',
-		items: ['Sanity', 'GROQ', 'Portable Text', 'Drizzle', 'Postgres', 'Payload']
+		items: ['Sanity', 'GROQ', 'Drizzle', 'Postgres', 'Neon', 'Better Auth']
 	},
 	{
 		label: 'Motion & craft',
@@ -104,6 +113,6 @@ export const skillGroups: SkillGroup[] = [
 	},
 	{
 		label: 'Ship & run',
-		items: ['Netlify', 'Cloudflare', 'Vercel', 'Stripe', 'Sentry', 'Git']
+		items: ['Netlify', 'Cloudflare', 'Capacitor', 'Stripe', 'Sentry', 'Git']
 	}
 ];

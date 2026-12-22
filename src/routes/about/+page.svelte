@@ -8,7 +8,7 @@
 
 <Seo
 	title="About"
-	description="Mike Daugherty — front-end developer since 2012, after sixteen years working with troubled youth. Based in Lakewood, Colorado."
+	description="Mike Daugherty — developer since 2012, after sixteen years working with troubled youth, and the person behind Big Bearded Dev, LLC in Denver, Colorado."
 />
 
 <section class="section pageHead">
@@ -17,8 +17,8 @@
 			<p class="eyebrow">About me</p>
 			<h1>Mike Daugherty</h1>
 			<p class="lead">
-				Front-end developer since 2012. Before that, sixteen years working with troubled youth —
-				which turns out to be better preparation for this job than it sounds.
+				Developer since 2012, and the whole of {site.name}. Before that, sixteen years working with
+				troubled youth — which turns out to be better preparation for this one than it sounds.
 			</p>
 		</div>
 		<div class="portrait">
@@ -32,23 +32,37 @@
 		<article class="bio prose">
 			<h2>Professionally</h2>
 			<p>
-				I'm a seasoned front-end developer — that's code for old — with {yearsExperience} years in the
-				field, having moved into web development in 2012. Before that I spent sixteen years working with
-				troubled youth. That career gave me a pretty unusual toolkit for this one: an understanding of
-				how people actually behave, a lot of patience, and the habit of solving problems with whoever
-				is in the room rather than waiting for ideal conditions.
+				I'm a seasoned developer — {yearsExperience} years in, having moved into web development in 2012.
+				Before that I spent sixteen years working with troubled youth, which handed me a genuinely odd
+				toolkit for this job: a working understanding of how people actually behave, a deep well of patience,
+				and the habit of solving a problem with whoever's in the room instead of waiting for ideal conditions.
 			</p>
 			<p>
-				You may be doing the math and wondering how old this guy is. And while I'm old as developers
-				go, the tech I use isn't. I've got a solid foundation in HTML, CSS and JavaScript, and on
-				top of that I build the majority of my projects with Svelte and SvelteKit. I genuinely enjoy
-				keeping up with where the web is going — new CSS, new framework features, the whole thing.
+				You're welcome to do that math and wonder how old this guy is. Old enough to have opinions;
+				not so old that my tools are. I've got a solid foundation in HTML, CSS and JavaScript, and
+				on top of that I build the majority of my projects with Svelte and SvelteKit. I genuinely
+				enjoy keeping up with where the web is going — new CSS, new framework features, the whole
+				thing.
 			</p>
 			<p>
-				What that adds up to in practice: I build custom sites rather than reaching for a page
-				builder, and I care about the parts people don't see — how fast it loads, whether a screen
-				reader can make sense of it, whether it still works in three years. Several of the sites on
-				my work page I've maintained and rebuilt over the better part of a decade.
+				What that adds up to in practice: I build things from scratch rather than reaching for a
+				page builder, and I care about the parts people don't see — how fast it loads, whether a
+				screen reader can make sense of it, whether it still works in three years. Several of the
+				sites on my work page I've maintained and rebuilt over the better part of a decade.
+			</p>
+
+			<h2>The company</h2>
+			<p>
+				{site.name} is the entity behind all of it. Website work trades under the
+				{site.dba.name} name and has
+				<a href={site.dba.url} rel="external noreferrer" target="_blank">its own site</a> — same hands
+				and the same standard, just a separate front door for people who came looking for a website.
+			</p>
+			<p>
+				This side is where the software goes. I've built a run of web applications, mostly to solve
+				problems I had myself, and I'm turning them into apps for the App Store and Google Play
+				under the company name. None of them are in a store yet. When one is, it will say so here
+				rather than on a “coming soon” badge.
 			</p>
 
 			<h2>Personally</h2>
@@ -74,7 +88,15 @@
 						<dd>{site.location}</dd>
 					</div>
 					<div>
-						<dt>Building sites since</dt>
+						<dt>Company</dt>
+						<dd>{site.name}</dd>
+					</div>
+					<div>
+						<dt>Website work</dt>
+						<dd>{site.dba.name}</dd>
+					</div>
+					<div>
+						<dt>Building since</dt>
 						<dd>{site.since}</dd>
 					</div>
 					<div>
@@ -110,7 +132,7 @@
 						<a href={site.links.github} target="_blank" rel="external me noreferrer">GitHub</a>
 					</li>
 					<li>
-						<a href={site.links.agency} target="_blank" rel="external noreferrer">MSD Web Pros</a>
+						<a href={site.dba.url} target="_blank" rel="external noreferrer">{site.dba.name}</a>
 					</li>
 				</ul>
 			</div>

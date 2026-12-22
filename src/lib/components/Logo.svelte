@@ -8,7 +8,7 @@
 
 	let {
 		size = 44,
-		title = 'Big Bearded Dev',
+		title = 'Big Bearded Dev, LLC',
 		variant = 'mark'
 	}: { size?: number; title?: string; variant?: 'mark' | 'color' } = $props();
 </script>

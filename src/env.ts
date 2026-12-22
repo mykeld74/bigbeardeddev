@@ -14,7 +14,7 @@ export const variables = defineEnvVars({
 	},
 	FROM_EMAIL: {
 		description:
-			'Sender address for contact-form notifications, e.g. "Big Bearded Dev <hello@bigbearded.dev>". Must be on a domain verified in Resend.',
+			'Sender address for contact-form notifications, e.g. "Big Bearded Dev, LLC <hello@bigbearded.dev>". Must be on a domain verified in Resend.',
 		schema: (value) => value
 	},
 	CONTACT_TO_EMAIL: {

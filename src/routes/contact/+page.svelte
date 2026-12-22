@@ -71,7 +71,7 @@
 
 <Seo
 	title="Contact"
-	description="Start a project with Mike Daugherty — tell him about your business and what your website needs to do."
+	description="Start a project with Big Bearded Dev, LLC — tell Mike Daugherty what you are trying to build and who it is for."
 />
 
 <section class="section pageHead">
@@ -79,8 +79,9 @@
 		<p class="eyebrow">Contact</p>
 		<h1>Let's talk about your project</h1>
 		<p class="lead prose">
-			Tell me what your business does and what you need the site to accomplish. I read every message
-			myself and I'll get back to you — including when I'm not the right fit.
+			Tell me what you're trying to build and who it's for. Every message lands in my inbox and gets
+			read by me — the entire staff — and you'll hear back either way, including the times I'm not
+			the right fit.
 		</p>
 	</div>
 </section>
@@ -248,8 +249,14 @@
 			<div class="card infoCard">
 				<h2 class="cardTitle">Good to know</h2>
 				<p>
-					I'm one developer in {site.location}, taking a handful of projects at a time. That means
-					honest timelines and you always talking to the person building the thing.
+					I'm one developer in {site.location}, taking on a handful of projects at a time. That
+					means honest timelines, no hand-offs, and the person you email is the person writing the
+					code.
+				</p>
+				<p>
+					Looking for a website rather than software? That work runs through
+					<a href={site.dba.url} rel="external noreferrer" target="_blank">{site.dba.name}</a>,
+					which is the same company under a different name.
 				</p>
 			</div>
 		</aside>

@@ -3,7 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import LogoColor from '#lib/components/LogoColor.svelte';
-	import { featuredProjects } from '#lib/data/projects';
+	import { apps, sites } from '#lib/data/projects';
 	import { services, skillGroups } from '#lib/data/services';
 	import { site, yearsExperience } from '#lib/data/site';
 </script>
@@ -16,13 +16,15 @@
 		<div class="heroCopy">
 			<p class="eyebrow">{site.role} · {site.location}</p>
 			<h1>
-				I build websites<br />
-				<span class="accent">from scratch.</span>
+				Let's build<br />
+				<span class="accent">the thing in your head.</span>
 			</h1>
 			<p class="lead">
-				I'm Mike — the big bearded dev. For {yearsExperience} years I've been building fast, accessible
-				sites for small businesses, churches and nonprofits. No page builders, no bloated themes. Just
-				careful code that loads quickly and keeps working.
+				I'm Mike — the big bearded dev, and the entire staff of {site.name}. {yearsExperience} years of
+				building software, and everything on this page is live and in use today, with the App Store and
+				Google Play next. Bring me yours and it could sit right alongside them. I cut my teeth building
+				websites and still love it, so I'm always looking for new projects to work on at
+				<a href={site.dba.url} rel="external noreferrer" target="_blank">{site.dba.name}</a>.
 			</p>
 			<div class="heroCtas">
 				<a class="btn btnPrimary" href={resolve('/contact')}>Start a project</a>
@@ -31,7 +33,7 @@
 
 			<dl class="stats">
 				<div>
-					<dt>Years building</dt>
+					<dt>Years at this</dt>
 					<dd>{yearsExperience}</dd>
 				</div>
 				<div>
@@ -39,7 +41,7 @@
 					<dd class="dense">{site.longestClient}</dd>
 				</div>
 				<div>
-					<dt>Primary stack</dt>
+					<dt>Daily driver</dt>
 					<dd class="dense">Svelte&nbsp;5</dd>
 				</div>
 			</dl>
@@ -55,11 +57,11 @@
 <section class="section" id="what">
 	<div class="wrap">
 		<header class="sectionHead reveal">
-			<p class="eyebrow">What I do</p>
-			<h2>Four things, done properly</h2>
+			<p class="eyebrow">What I build</p>
+			<h2>Four things I'm genuinely good at</h2>
 			<p class="lead prose">
-				Most of my work is one of these, and often two or three together. If what you need isn't
-				here, ask anyway — I'll tell you straight if it isn't a fit.
+				Most projects are one of these, and the good ones are two or three at once. If yours isn't
+				on the list, ask anyway — worst case, I point you at someone better.
 			</p>
 		</header>
 
@@ -69,8 +71,15 @@
 					<h3>{service.title}</h3>
 					<p>{service.summary}</p>
 					<ul class="ticks" role="list">
-						{#each service.points as point (point)}
-							<li>{point}</li>
+						{#each service.points as point, i (i)}
+							<li>
+								{#if typeof point === 'string'}
+									{point}
+								{:else}
+									{point.text}
+									<a href={point.href} rel="external noreferrer" target="_blank">{point.link}</a>
+								{/if}
+							</li>
 						{/each}
 					</ul>
 				</li>
@@ -87,22 +96,23 @@
 <section class="section altSection" id="work">
 	<div class="wrap">
 		<header class="sectionHead reveal">
-			<p class="eyebrow">Selected work</p>
-			<h2>Sites currently in the wild</h2>
+			<p class="eyebrow">The apps</p>
+			<h2>Proof that I actually ship</h2>
 			<p class="lead prose">
-				Every one of these is live and in use by a real business or organization. Most I still
-				maintain.
+				These are live right now, in real use, with the App Store and Google Play as the next stop.
+				Don't take my word for any of it — go and poke at them. A working app tells you more about a
+				developer than any paragraph he writes about himself.
 			</p>
 		</header>
 
-		<ul class="workGrid revealRow" role="list">
-			{#each featuredProjects as project, i (project.slug)}
+		<ul class="workGrid revealRow revealRow3" role="list">
+			{#each apps as project, i (project.slug)}
 				<li class="reveal"><ProjectCard {project} priority={i === 0} /></li>
 			{/each}
 		</ul>
 
 		<p class="sectionFoot">
-			<a class="btn btnGhost" href={resolve('/work')}>See more work</a>
+			<a class="btn btnGhost" href={resolve('/work')}>The apps, and {sites.length} client sites</a>
 		</p>
 	</div>
 </section>
@@ -112,16 +122,20 @@
 	<div class="wrap stackLayout">
 		<div class="reveal">
 			<p class="eyebrow">The toolbox</p>
-			<h2>Old developer, current tools</h2>
+			<h2>Been at this a while. Still curious.</h2>
 			<div class="prose">
 				<p>
-					Svelte 5 with runes is my daily driver, on a foundation of plain HTML, CSS and JavaScript
-					I understand rather than just configure. I've been writing for the web since 2012 — long
-					enough to have watched a few “this changes everything” frameworks arrive and leave again.
+					Svelte 5 with runes is my daily driver, sitting on a foundation of plain HTML, CSS and
+					JavaScript I actually understand rather than merely configure. I've been building for the
+					web since 2012 — long enough to have greeted a few “this changes everything” frameworks at
+					the door and later waved them goodbye.
 				</p>
 				<p>
-					So I pick boring and durable where it matters, and the sharp new thing where it earns its
-					place. That's why sites I built years ago still run.
+					So I pick boring and durable where it matters, and the shiny new thing where it genuinely
+					earns its keep. That's why sites I built years ago still run without drama, and why one
+					codebase can serve a browser and a phone without being written twice. Not the most
+					thrilling superpower in the business — just the one that keeps your app working in three
+					years.
 				</p>
 			</div>
 			<p class="sectionFoot">
@@ -149,10 +163,11 @@
 	<div class="wrap">
 		<div class="card ctaCard reveal">
 			<div>
-				<h2>Need a site that works?</h2>
+				<h2>So — what are we building?</h2>
 				<p class="lead">
-					Tell me about your business and what you're trying to do. I'll tell you honestly whether I
-					can help, what it would take, and what it would cost.
+					Tell me what you want to make and who it's for. You'll get a real answer from an actual
+					person: whether I can help, roughly what it takes, and what it costs. If I'm the wrong fit
+					I'll say so, and try to point you somewhere better.
 				</p>
 			</div>
 			<div class="ctaActions">
@@ -165,8 +180,11 @@
 
 <style>
 	/* --- hero ------------------------------------------------------------ */
+	/* No bottom padding on purpose: the section below brings its own
+	   --sectionPad top padding, and stacking the two left a dead band under
+	   the stats row. */
 	.hero {
-		padding-block: clamp(3rem, 1rem + 7vw, 7rem) clamp(3rem, 1rem + 5vw, 5.5rem);
+		padding-block: clamp(3rem, 1rem + 7vw, 7rem) 0;
 	}
 
 	.heroGrid {
@@ -387,6 +405,14 @@
 	@media (min-width: 46rem) {
 		.workGrid {
 			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	/* The apps all sit on one row on a desktop rather than leaving a widow.
+	   60rem, not the 68rem used elsewhere, so a 1024px laptop gets the row. */
+	@media (min-width: 60rem) {
+		.workGrid {
+			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 

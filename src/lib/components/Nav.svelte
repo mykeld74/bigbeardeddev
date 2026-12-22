@@ -36,7 +36,7 @@
 		>
 			<Logo size={38} title="" variant="color" />
 			<span class="brandText">
-				<strong>Big Bearded Dev</strong>
+				<strong>{site.name}</strong>
 				<small>{site.owner}</small>
 			</span>
 		</a>

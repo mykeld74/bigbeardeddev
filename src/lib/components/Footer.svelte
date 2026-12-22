@@ -12,13 +12,13 @@
 			<a class="brand" href={resolve('/')} aria-label="{site.name} — home">
 				<Logo size={56} title="" variant="color" />
 				<span>
-					<strong>Big Bearded Dev</strong>
+					<strong>{site.name}</strong>
 					<small>{site.owner}</small>
 				</span>
 			</a>
 			<p class="blurb">
-				Custom websites in Svelte and SvelteKit. {yearsExperience} years of client work out of
-				{site.location}.
+				Software built by hand in Svelte and SvelteKit, out of {site.location}. {yearsExperience} years
+				of web work behind it. Websites next door at {site.dba.name}.
 			</p>
 		</div>
 
@@ -39,7 +39,7 @@
 						<a href={site.links.github} rel="external me noreferrer" target="_blank">GitHub</a>
 					</li>
 					<li>
-						<a href={site.links.agency} rel="external noreferrer" target="_blank">MSD Web Pros</a>
+						<a href={site.dba.url} rel="external noreferrer" target="_blank">{site.dba.name}</a>
 					</li>
 					<li><a href="mailto:{site.email}" rel="external">{site.email}</a></li>
 				</ul>
@@ -48,7 +48,7 @@
 	</div>
 
 	<div class="wrap base">
-		<p>&copy; {year} {site.owner}. Built with SvelteKit.</p>
+		<p>&copy; {year} {site.name}. Built with SvelteKit.</p>
 		<p class="mono">{site.location}</p>
 	</div>
 </footer>
