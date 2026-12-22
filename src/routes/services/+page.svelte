@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Services"
-	description="Web applications, phone apps built from the same codebase, and websites under MSD Web Pros — what Big Bearded Dev, LLC builds and how the work runs."
+	title="Web & Mobile App Development in Denver"
+	description="Custom web application development in Denver, mobile apps from the same codebase, and upkeep after launch. Websites run under MSD Web Pros."
 />
 
 <section class="section pageHead">

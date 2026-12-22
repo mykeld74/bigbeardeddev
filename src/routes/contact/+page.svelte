@@ -70,8 +70,8 @@
 </script>
 
 <Seo
-	title="Contact"
-	description="Start a project with Big Bearded Dev, LLC — tell Mike Daugherty what you are trying to build and who it is for."
+	title="Hire a SvelteKit Developer in Denver"
+	description="Have a web or mobile app in mind? Tell Mike Daugherty what you want to build and who it is for. Replies usually come within a day or two."
 />
 
 <section class="section pageHead">

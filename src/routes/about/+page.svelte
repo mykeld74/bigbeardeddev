@@ -7,8 +7,8 @@
 </script>
 
 <Seo
-	title="About"
-	description="Mike Daugherty — developer since 2012, after sixteen years working with troubled youth, and the person behind Big Bearded Dev, LLC in Denver, Colorado."
+	title="About Mike Daugherty, Web Developer"
+	description="Meet Mike Daugherty, the developer behind Big Bearded Dev in Denver: building for the web since 2012, after sixteen years working with troubled youth."
 />
 
 <section class="section pageHead">

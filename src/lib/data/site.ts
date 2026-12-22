@@ -7,9 +7,11 @@ export const site = {
 	role: 'Software Developer',
 	url: 'https://bigbearded.dev',
 	email: 'mike@bigbearded.dev',
-	tagline: 'Software built by hand. Live on the web, headed for the App Store and Google Play.',
+	tagline: 'Software built in Svelte. Live on the web, headed for the App Store and Google Play.',
+	/** Home page <title>, ahead of the brand suffix. */
+	homeTitle: 'Svelte & SvelteKit Developer in Denver',
 	description:
-		'Big Bearded Dev, LLC — Mike Daugherty builds web applications in Svelte and SvelteKit from Denver, Colorado, and is bringing them to iOS and Android. Website work runs under the MSD Web Pros name.',
+		'Mike Daugherty is a Denver software developer building web apps with Svelte and SvelteKit, now bringing them to iOS and Android. Big Bearded Dev, LLC.',
 	location: 'Denver, Colorado',
 	since: 2012,
 	/**

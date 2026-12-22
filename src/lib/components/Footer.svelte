@@ -17,8 +17,8 @@
 				</span>
 			</a>
 			<p class="blurb">
-				Software built by hand in Svelte and SvelteKit, out of {site.location}. {yearsExperience} years
-				of web work behind it. Websites next door at {site.dba.name}.
+				Software built in Svelte and SvelteKit, out of {site.location}. {yearsExperience} years of web
+				work behind it. Websites next door at {site.dba.name}.
 			</p>
 		</div>
 

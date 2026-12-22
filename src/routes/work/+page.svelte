@@ -7,8 +7,8 @@
 </script>
 
 <Seo
-	title="Work"
-	description="The apps Big Bearded Dev, LLC builds and runs, plus a decade of client sites now carried by MSD Web Pros."
+	title="Web Apps & Client Websites"
+	description="Trivia Battle, Workout Builder and Body Ledger: live web apps built and run by Big Bearded Dev, plus client websites now under MSD Web Pros."
 />
 
 <section class="section pageHead">

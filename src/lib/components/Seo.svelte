@@ -8,9 +8,8 @@
 		noindex = false
 	}: { title?: string; description?: string; noindex?: boolean } = $props();
 
-	const fullTitle = $derived(
-		title ? `${title} — ${site.name}` : `${site.name} — ${site.owner}, ${site.role}`
-	);
+	// The short name keeps titles inside the ~60 characters a search result shows.
+	const fullTitle = $derived(`${title ?? site.homeTitle} | ${site.shortName}`);
 	const canonical = $derived(new URL(page.url.pathname, site.url).href);
 </script>
 
